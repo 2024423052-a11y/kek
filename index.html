@@ -591,6 +591,70 @@ footer {
 
 }
 
+/* PROMOTIONS */
+
+.subtitle {
+    margin-bottom: 45px;
+    color: #777;
+}
+
+.promotion-container {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+.promotion-card {
+    border: 4px solid #A5B99F;
+    border-radius: 25px;
+    width: 30%;
+    padding: 20px;
+    background-color: #FFFBEA;
+}
+
+.image-placeholder {
+    height: 200px;
+    background-color: #E9EBDD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 15px;
+}
+
+.promotion-card h2 {
+    margin-bottom: 15px;
+}
+
+.promotion-card p {
+    margin-bottom: 20px;
+    color: #777;
+}
+
+.promotion-card .button {
+    background-color: #A5B99F;
+    padding: 12px 25px;
+    border-radius: 20px;
+    margin-top: 0;
+}
+
+.promotion-card .button:hover {
+    background-color: #718C6B;
+}
+
+@media (max-width: 768px) {
+
+    .promotion-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .promotion-card {
+        width: 90%;
+    }
+
+}
+
 </style>
 </head>
 <body>
@@ -609,9 +673,51 @@ footer {
 
 <!-- PROMOTIONS -->
 <section id="promotions" class="promo">
-    <h1 class="section-title">Promotions</h1>
 
-    <p>Follow <a href="https://www.instagram.com/klasikek/?hl=en" target="_blank">@klasikek</a> on Instagram for our latest offers.</p>
+<h1 class="section-title">Promotions</h1>
+
+<p class="subtitle">Follow <a href="https://www.instagram.com/klasikek/" target="_blank">@klasikek</a> on Instagram for our latest offers.</p>
+
+<div class="promotion-container">
+
+    <div class="promotion-card">
+
+        <div class="image-placeholder">Promotion Image 1</div>
+
+        <h2>Promotion 1</h2>
+
+        <p>Write your offer details here.</p>
+
+        <a class="button" href="#contact">Enquire Now</a>
+
+    </div>
+
+    <div class="promotion-card">
+
+        <div class="image-placeholder">Promotion Image 2</div>
+
+        <h2>Promotion 2</h2>
+
+        <p>Write your offer details here.</p>
+
+        <a class="button" href="#contact">Enquire Now</a>
+
+    </div>
+
+    <div class="promotion-card">
+
+        <div class="image-placeholder">Promotion Image 3</div>
+
+        <h2>Promotion 3</h2>
+
+        <p>Write your offer details here.</p>
+
+        <a class="button" href="#contact">Enquire Now</a>
+
+    </div>
+
+</div>
+
 </section>
 
 <!-- ABOUT US -->
