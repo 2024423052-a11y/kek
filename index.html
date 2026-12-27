@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Klasikek | Bakery &amp; Cafe</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
+<title>Klasikek | Bakery & Cafe</title>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
 :root {
     --sage: #a5bca2;
     --sage-dark: #718b70;
     --cream: #fffbea;
     --ink: #394239;
     --muted: #777b70;
+    --white: #ffffff;
 }
 
 * {
@@ -29,10 +31,11 @@ html {
 body {
     background: var(--cream);
     color: var(--ink);
-    font-family: Georgia,'Times New Roman',serif;
+    font-family: Georgia, 'Times New Roman', serif;
     line-height: 1.6;
 }
 
+/* NAVIGATION */
 header {
     min-height: 140px;
     background: var(--sage);
@@ -65,7 +68,7 @@ nav {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: clamp(15px,3.5vw,50px);
+    gap: clamp(15px, 3.5vw, 50px);
     flex: 1;
     flex-wrap: wrap;
 }
@@ -73,15 +76,17 @@ nav {
 nav a {
     color: white;
     text-decoration: none;
-    font-size: clamp(16px,2vw,26px);
+    font-size: clamp(16px, 2vw, 26px);
     padding: 8px 0;
     white-space: nowrap;
 }
 
-nav a:hover,nav a.active {
+nav a:hover,
+nav a.active {
     border-bottom: 3px solid #fff4c2;
 }
 
+/* GENERAL SECTION */
 section {
     padding: 85px 7%;
 }
@@ -127,15 +132,78 @@ section {
     background: var(--sage-dark);
 }
 
-.promo {
-    text-align: center;
-}
+/* HOME */
+.homepage {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            padding: 150px 6% 80px;
+        }
 
-.promo a {
-    color: var(--sage-dark);
-}
+        .welcome-content {
+            width: 65%;
+            min-height: 400px;
+            border: 5px solid #a7bea2;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 35px 45px;
+        }
 
-.about-text,.about-image {
+        .welcome-content h1 {
+            color: #333;
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h1 span {
+            color: #789276;
+        }
+
+        .welcome-content p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            width: fit-content;
+            background-color: #a7bea2;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover {
+            background-color: #789276;
+        }
+
+        .cake-image {
+            width: 32%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cake-image img {
+            width: 100%;
+            max-width: 430px;
+            height: 450px;
+            object-fit: contain;
+        }
+
+/* ABOUT US */
+.about-text,
+.about-image {
     width: 50%;
 }
 
@@ -158,6 +226,7 @@ section {
     border-radius: 10px;
 }
 
+/* VALUES */
 .values {
     display: flex;
     gap: 30px;
@@ -185,6 +254,7 @@ section {
     font-size: 15px;
 }
 
+/* GALLERY */
 .center {
     text-align: center;
     margin: 65px 0 25px;
@@ -194,7 +264,7 @@ section {
 
 .gallery {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
@@ -212,13 +282,14 @@ section {
     height: 230px;
     display: block;
     object-fit: cover;
-    transition: transform .3s;
+    transition: transform 0.3s;
 }
 
 .gallery button:hover img {
     transform: scale(1.05);
 }
 
+/* IMAGE VIEWER */
 dialog {
     border: 0;
     padding: 15px;
@@ -230,7 +301,7 @@ dialog {
 }
 
 dialog::backdrop {
-    background: rgba(0,0,0,.7);
+    background: rgba(0,0,0,0.7);
 }
 
 dialog img {
@@ -240,6 +311,7 @@ dialog img {
     margin-bottom: 10px;
 }
 
+/* VISIT US */
 .visit {
     text-align: center;
     margin-top: 65px;
@@ -255,6 +327,95 @@ dialog img {
     color: var(--sage-dark);
 }
 
+/* PROMOTIONS */
+#promotions {
+    background: var(--cream);
+    text-align: center;
+    padding: 65px 7%;
+}
+
+#promotions .section-title {
+    font-size: 40px;
+    margin-bottom: 35px;
+}
+
+.promotion-intro {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 35px auto;
+    line-height: 1.8;
+}
+
+.promotion-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    max-width: 1250px;
+    margin: 45px auto 0;
+}
+
+.promotion-card {
+    border: 4px solid var(--sage);
+    border-radius: 28px;
+    padding: 20px;
+    text-align: center;
+    background: var(--cream);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.promotion-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(80, 95, 73, 0.12);
+}
+
+.promotion-image {
+    width: 100%;
+    height: 210px;
+    background: #eaeade;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.promotion-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.promotion-card h2 {
+    font-size: 27px;
+    margin: 0 0 15px;
+    font-weight: bold;
+}
+
+.promotion-card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.promotion-card .button {
+    background: var(--sage);
+    color: var(--sage-dark);
+    border-radius: 30px;
+    padding: 13px 27px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.promotion-card .button:hover {
+    background: var(--sage-dark);
+    color: white;
+}
+
+/* PRODUCT INTRO */
 #product {
     padding-top: 90px;
 }
@@ -273,7 +434,7 @@ dialog img {
 }
 
 .intro h1 {
-    font-size: clamp(38px,5vw,58px);
+    font-size: clamp(38px, 5vw, 58px);
     font-weight: normal;
     margin: 12px 0;
 }
@@ -284,6 +445,7 @@ dialog img {
     line-height: 1.7;
 }
 
+/* PRODUCT FILTER */
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -305,12 +467,13 @@ dialog img {
     color: var(--sage-dark);
     border-radius: 30px;
     padding: 11px 19px;
-    font: 15px Georgia,serif;
+    font: 15px Georgia, serif;
     cursor: pointer;
-    transition: .2s;
+    transition: 0.2s;
 }
 
-.filter-btn:hover,.filter-btn.active {
+.filter-btn:hover,
+.filter-btn.active {
     background: var(--sage);
     color: white;
 }
@@ -321,7 +484,7 @@ dialog img {
     background: white;
     padding: 12px 18px;
     min-width: 230px;
-    font: 15px Georgia,serif;
+    font: 15px Georgia, serif;
     outline: none;
 }
 
@@ -335,9 +498,10 @@ dialog img {
     margin-bottom: 18px;
 }
 
+/* PRODUCT CARDS */
 .product-container {
     display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px 26px;
 }
 
@@ -346,19 +510,19 @@ dialog img {
     border: 1px solid #e8e8dc;
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 7px 22px rgba(80,95,73,.07);
+    box-shadow: 0 7px 22px rgba(80,95,73,0.07);
     display: flex;
     flex-direction: column;
-    transition: .2s;
+    transition: 0.2s;
 }
 
 .product-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(80,95,73,.13);
+    box-shadow: 0 12px 28px rgba(80,95,73,0.13);
 }
 
 .image-wrap {
-    aspect-ratio: 1/.82;
+    aspect-ratio: 1 / 0.82;
     overflow: hidden;
     background: #f1f0e8;
 }
@@ -368,7 +532,7 @@ dialog img {
     height: 100%;
     display: block;
     object-fit: cover;
-    transition: transform .35s;
+    transition: transform 0.35s;
 }
 
 .product-card:hover img {
@@ -435,9 +599,10 @@ dialog img {
     text-align: center;
     padding: 50px 15px;
     color: var(--muted);
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
 }
 
+/* CONTACT */
 #contact {
     background: #f4f3e6;
 }
@@ -449,7 +614,8 @@ dialog img {
     gap: 50px;
 }
 
-.contact-details,.contact-form {
+.contact-details,
+.contact-form {
     width: 50%;
 }
 
@@ -480,14 +646,15 @@ dialog img {
     color: var(--sage-dark);
 }
 
-.contact-form input,.contact-form textarea {
+.contact-form input,
+.contact-form textarea {
     width: 100%;
     padding: 16px;
     margin-bottom: 18px;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 15px;
-    font-family: Arial,sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 .contact-form input {
@@ -499,11 +666,13 @@ dialog img {
     resize: vertical;
 }
 
-.contact-form input:focus,.contact-form textarea:focus {
+.contact-form input:focus,
+.contact-form textarea:focus {
     outline: none;
     border-color: var(--sage-dark);
 }
 
+/* FOOTER */
 footer {
     background: var(--sage);
     color: white;
@@ -512,7 +681,8 @@ footer {
     font-size: 14px;
 }
 
-@media (max-width:950px) {
+/* RESPONSIVE DESIGN */
+@media (max-width: 950px) {
     header {
         flex-direction: column;
         gap: 15px;
@@ -537,23 +707,31 @@ footer {
     }
 
     .product-container {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px;
     }
 
+    .promotion-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-@media (max-width:650px) {
+@media (max-width: 650px) {
     section {
         padding: 55px 5%;
     }
 
-    .section-content,.values,.contact-content {
+    .section-content,
+    .values,
+    .contact-content {
         flex-direction: column;
         gap: 25px;
     }
 
-    .about-text,.about-image,.contact-details,.contact-form {
+    .about-text,
+    .about-image,
+    .contact-details,
+    .contact-form {
         width: 100%;
     }
 
@@ -578,7 +756,7 @@ footer {
     }
 
     .image-wrap {
-        aspect-ratio: 1/.72;
+        aspect-ratio: 1 / 0.72;
     }
 
     nav {
@@ -589,79 +767,36 @@ footer {
         font-size: 15px;
     }
 
-}
-
-/* PROMOTIONS */
-
-.subtitle {
-    margin-bottom: 45px;
-    color: #777;
-}
-
-.promotion-container {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-}
-
-.promotion-card {
-    border: 4px solid #A5B99F;
-    border-radius: 25px;
-    width: 30%;
-    padding: 20px;
-    background-color: #FFFBEA;
-}
-
-.image-placeholder {
-    height: 200px;
-    background-color: #E9EBDD;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-    border-radius: 15px;
-}
-
-.promotion-card h2 {
-    margin-bottom: 15px;
-}
-
-.promotion-card p {
-    margin-bottom: 20px;
-    color: #777;
-}
-
-.promotion-card .button {
-    background-color: #A5B99F;
-    padding: 12px 25px;
-    border-radius: 20px;
-    margin-top: 0;
-}
-
-.promotion-card .button:hover {
-    background-color: #718C6B;
-}
-
-@media (max-width: 768px) {
+    .home-content h1 {
+        font-size: 45px;
+    }
 
     .promotion-container {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
     .promotion-card {
-        width: 90%;
+        padding: 18px;
     }
 
-}
+    .promotion-image {
+        height: 220px;
+    }
 
+    #promotions .section-title {
+        font-size: 32px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <!-- NAVIGATION BAR -->
-<header id="home">
+<header>
     <a class="logo" href="#home">klasikek</a>
+
     <nav>
         <a href="#home" class="active">Home</a>
         <a href="#about">About Us</a>
@@ -671,635 +806,701 @@ footer {
     </nav>
 </header>
 
-<!-- PROMOTIONS -->
-<section id="promotions" class="promo">
+<!-- MAIN HOMEPAGE -->
+<main>
 
-<h1 class="section-title">Promotions</h1>
+    <section class="homepage">
 
-<p class="subtitle">Follow <a href="https://www.instagram.com/klasikek/" target="_blank">@klasikek</a> on Instagram for our latest offers.</p>
+        <!-- LEFT WELCOME CONTENT -->
+        <div class="welcome-content">
 
-<div class="promotion-container">
+            <div class="small-title">
+                Welcome to Klasik Kek
+            </div>
 
-    <div class="promotion-card">
+            <h1>
+                A Little Slice
+                <span>of Happiness.</span>
+            </h1>
 
-        <div class="image-placeholder">Promotion Image 1</div>
+            <div class="decorative-line"></div>
 
-        <h2>Promotion 1</h2>
+            <p>
+                Make every moment a little sweeter with Klasik Kek.
+                Discover our delicious cakes, beautifully designed
+                to bring happiness to every celebration.
+                From simple treats to special occasions,
+                we have something sweet for everyone.
+            </p>
 
-        <p>Write your offer details here.</p>
+            <div class="button-group">
 
-        <a class="button" href="#contact">Enquire Now</a>
+                <a href="product.html" class="explore-btn">
+                    Explore Our Cakes →
+                </a>
 
-    </div>
+                <span class="secondary-text">
+                    Made with love ♡
+                </span>
 
-    <div class="promotion-card">
+            </div>
 
-        <div class="image-placeholder">Promotion Image 2</div>
+        </div>
 
-        <h2>Promotion 2</h2>
 
-        <p>Write your offer details here.</p>
+        <!-- RIGHT CAKE IMAGE -->
+        <div class="cake-image">
 
-        <a class="button" href="#contact">Enquire Now</a>
+            <div class="image-circle"></div>
 
-    </div>
+            <img src="image/cake.png"
+                 alt="Delicious cake from Klasik Kek">
 
-    <div class="promotion-card">
+        </div>
 
-        <div class="image-placeholder">Promotion Image 3</div>
+    </section>
 
-        <h2>Promotion 3</h2>
 
-        <p>Write your offer details here.</p>
+    <!-- BOTTOM HIGHLIGHTS -->
+    <section class="highlights">
 
-        <a class="button" href="#contact">Enquire Now</a>
+        <div class="highlight-item">
+            <h3>♡ Delicious Cakes</h3>
+            <p>Sweet treats for every occasion</p>
+        </div>
 
-    </div>
+        <div class="highlight-item">
+            <h3>♡ Beautiful Designs</h3>
+            <p>Cakes made to impress</p>
+        </div>
 
-</div>
+        <div class="highlight-item">
+            <h3>♡ Special Moments</h3>
+            <p>Making celebrations sweeter</p>
+        </div>
 
-</section>
+    </section>
 
-<!-- ABOUT US -->
+</main>
+<!-- ABOUT US SECTION -->
 <section id="about">
 
-<h1 class="section-title">About Us</h1>
+    <h1 class="section-title">About Us</h1>
 
-<div class="section-content">
+    <div class="section-content">
 
-    <div class="about-text">
-        <h2>Welcome to Klasikek</h2>
+        <div class="about-text">
+            <h2>Welcome to Klasikek</h2>
+
+            <p>
+                Klasikek is a cake shop in Jitra, Kedah.
+                We bake classic cakes for birthdays,
+                family gatherings and everyday cravings.
+            </p>
+
+            <p>
+                Our goal is simple: good cakes made with care,
+                at a price our neighbours are happy with.
+            </p>
+
+            <a class="button" href="#contact">Contact Us</a>
+        </div>
+
+        <div class="about-image">
+            <img src="about.jpg" alt="Cakes from Klasikek">
+        </div>
+
+    </div>
+
+    <!-- OUR VALUES -->
+    <div class="values">
+
+        <div>
+            <i class="fa-solid fa-cake-candles"></i>
+            <h3>Freshly Baked</h3>
+            <p>Our cakes are baked fresh for our customers.</p>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-wheat-awn"></i>
+            <h3>Quality Ingredients</h3>
+            <p>We choose ingredients carefully for good taste.</p>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-heart"></i>
+            <h3>Made with Care</h3>
+            <p>Every order gets our full attention.</p>
+        </div>
+
+    </div>
+
+    <!-- GALLERY -->
+    <h2 class="center" id="gallery">Our Gallery</h2>
+
+    <div class="gallery">
+        <button type="button">
+            <img src="photo1.jpg" alt="Klasikek cake gallery 1">
+        </button>
+
+        <button type="button">
+            <img src="photo2.jpg" alt="Klasikek cake gallery 2">
+        </button>
+
+        <button type="button">
+            <img src="photo3.jpg" alt="Klasikek cake gallery 3">
+        </button>
+    </div>
+
+    <!-- VISIT US -->
+    <div class="visit" id="visit">
+        <h2>Visit Us</h2>
 
         <p>
-            Klasikek is a cake shop in Jitra, Kedah.
-            We bake classic cakes for birthdays,
-            family gatherings and everyday cravings.
+            No. 2, Taman Sri Aman, 06000 Jitra, Kedah
         </p>
 
         <p>
-            Our goal is simple: good cakes made with care,
-            at a price our neighbours are happy with.
+            Wednesday to Sunday, 10:00 am to 7:00 pm
+            (Closed Monday and Tuesday)
         </p>
 
-        <a class="button" href="#contact">Contact Us</a>
+        <p id="open-status"></p>
+
+        <a class="button"
+           href="https://www.google.com/maps/place/Klasikek+Bakery/@6.2545223,100.4241792,17z/"
+           target="_blank">
+           Get Directions
+        </a>
     </div>
-
-    <div class="about-image">
-        <img src="about.jpg" alt="Cakes from Klasikek">
-    </div>
-
-</div>
-
-<!-- OUR VALUES -->
-
-<div class="values">
-
-    <div>
-        <i class="fa-solid fa-cake-candles"></i>
-
-        <h3>Freshly Baked</h3>
-
-        <p>Our cakes are baked fresh for our customers.</p>
-    </div>
-
-    <div>
-        <i class="fa-solid fa-wheat-awn"></i>
-
-        <h3>Quality Ingredients</h3>
-
-        <p>We choose ingredients carefully for good taste.</p>
-    </div>
-
-    <div>
-        <i class="fa-solid fa-heart"></i>
-
-        <h3>Made with Care</h3>
-
-        <p>Every order gets our full attention.</p>
-    </div>
-
-</div>
-
-<!-- GALLERY -->
-<h2 class="center" id="gallery">Our Gallery</h2>
-
-<div class="gallery">
-
-    <button type="button">
-        <img src="photo1.jpg" alt="Klasikek cake gallery 1">
-    </button>
-    <button type="button">
-        <img src="photo2.jpg" alt="Klasikek cake gallery 2">
-    </button>
-    <button type="button">
-        <img src="photo3.jpg" alt="Klasikek cake gallery 3">
-    </button>
-</div>
-
-<!-- VISIT US -->
-
-<div class="visit" id="visit">
-    <h2>Visit Us</h2>
-
-    <p>No. 2, Taman Sri Aman, 06000 Jitra, Kedah</p>
-
-    <p>Wednesday to Sunday, 10:00 am to 7:00 pm (Closed Monday and Tuesday)</p>
-
-    <p id="open-status"></p>
-
-    <a class="button"
-       href="https://www.google.com/maps/place/Klasikek+Bakery/@6.2545223,100.4241792,17z/"
-       target="_blank">
-       Get Directions
-    </a>
-</div>
 
 </section>
 
-<!-- PRODUCTS -->
+<!-- PROMOTIONS SECTION -->
+<section id="promotions">
+
+    <h1 class="section-title">Our Special Promotions</h1>
+
+    <p class="promotion-intro">
+        Follow
+        <a href="https://www.instagram.com/klasikek/?hl=en"
+           target="_blank"
+           style="color: var(--sage-dark);">
+            @klasikek
+        </a>
+        on Instagram for our latest offers.
+    </p>
+
+    <p class="promotion-intro">
+        Enjoy our delicious treats with special offers!
+    </p>
+
+    <div class="promotion-container">
+
+        <!-- PROMOTION 1 -->
+        <div class="promotion-card">
+
+            <div class="promotion-image">
+                <img src="images/Special.jpg"
+                     alt="Special Offer Promotion">
+            </div>
+
+            <h2>Special Offer</h2>
+
+            <p>
+                Enjoy special prices on our delicious
+                strawberry cream cakes.
+            </p>
+
+            <a href="#contact" class="button">
+                Enquire Now
+            </a>
+
+        </div>
+
+        <!-- PROMOTION 2 -->
+        <div class="promotion-card">
+
+            <div class="promotion-image">
+                <img src="images/Bundle.jpg"
+                     alt="Bundle Deal Promotion">
+            </div>
+
+            <h2>Bundle Deal</h2>
+
+            <p>
+                Get more sweetness with our
+                special bundles.
+            </p>
+
+            <a href="#contact" class="button">
+                Enquire Now
+            </a>
+
+        </div>
+
+        <!-- PROMOTION 3 -->
+        <div class="promotion-card">
+
+            <div class="promotion-image">
+                <img src="images/Seasonal.jpg"
+                     alt="Seasonal Treats Promotion">
+            </div>
+
+            <h2>Seasonal Treats</h2>
+
+            <p>
+                Celebrate every occasion
+                with Klasikek.
+            </p>
+
+            <a href="#contact" class="button">
+                Enquire Now
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCT SECTION -->
 <section id="product">
 
-<div class="intro">
+    <div class="intro">
+        <span class="eyebrow">Freshly made with love</span>
 
-    <span class="eyebrow">Freshly made with love</span>
-    <h1>Our Products</h1>
+        <h1>Our Products</h1>
 
-    <p>Discover our selection of delicious croissants, cakes, desserts and petite cheesecakes. Find your favourite treat and contact us to make an enquiry.</p>
-</div>
-
-<div class="toolbar">
-
-    <div class="filters">
-        <button class="filter-btn active" data-filter="All">All Products</button>
-        <button class="filter-btn" data-filter="Croissant">Croissant</button>
-        <button class="filter-btn" data-filter="Cake & Desserts">Cake & Desserts</button>
-        <button class="filter-btn" data-filter="Petite Cheesecake">Petite Cheesecake</button>
+        <p>
+            Discover our selection of delicious croissants,
+            cakes, desserts and petite cheesecakes.
+            Find your favourite treat and contact us
+            to make an enquiry.
+        </p>
     </div>
 
-    <input class="search" id="productSearch" type="search" placeholder="Search products..." aria-label="Search products">
-</div>
-<p class="results-note" id="resultsNote">Showing all 19 products</p>
+    <!-- CATEGORY FILTER AND SEARCH -->
+    <div class="toolbar">
 
-<div class="product-container" id="productContainer">
+        <div class="filters">
 
-    <article class="product-card" data-category="Croissant">
+            <button class="filter-btn active" data-filter="All">
+                All Products
+            </button>
 
-        <div class="image-wrap">
-            <img src="cake1.jpg.jpeg" alt="Cadbury Croissant">
+            <button class="filter-btn" data-filter="Croissant">
+                Croissant
+            </button>
+
+            <button class="filter-btn" data-filter="Cake & Desserts">
+                Cake & Desserts
+            </button>
+
+            <button class="filter-btn" data-filter="Petite Cheesecake">
+                Petite Cheesecake
+            </button>
+
         </div>
 
-        <div class="card-content">
+        <input
+            class="search"
+            id="productSearch"
+            type="search"
+            placeholder="Search products..."
+            aria-label="Search products">
 
-            <span class="category-label">Croissant</span>
+    </div>
 
-            <h3>Cadbury Croissant</h3>
+    <p class="results-note" id="resultsNote">
+        Showing all 19 products
+    </p>
 
-            <p>Chocolate-filled croissant topped with smooth Cadbury chocolate.</p>
+    <!-- PRODUCT GALLERY -->
+    <div class="product-container" id="productContainer">
 
-            <div class="card-bottom">
-                <strong class="price">RM12.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <!-- CROISSANT -->
+
+        <article class="product-card" data-category="Croissant">
+            <div class="image-wrap">
+                <img src="images/cake1.jpg" alt="Cadbury Croissant">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Croissant">
-
-        <div class="image-wrap">
-            <img src="cake2.jpg.jpeg" alt="Pistachio Croissant">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Croissant</span>
-
-            <h3>Pistachio Croissant</h3>
-
-            <p>Flaky croissant finished with a rich pistachio topping.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM13.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Croissant</span>
+                <h3>Cadbury Croissant</h3>
+                <p>Chocolate-filled croissant topped with smooth Cadbury chocolate.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM12.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Croissant">
-
-        <div class="image-wrap">
-            <img src="cake3.jpg.jpeg" alt="Bueno Croissant">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Croissant</span>
-
-            <h3>Bueno Croissant</h3>
-
-            <p>Delicious croissant topped with chocolate Bueno-style drizzle.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM12.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Croissant">
+            <div class="image-wrap">
+                <img src="images/cake2.jpg" alt="Pistachio Croissant">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Croissant">
-
-        <div class="image-wrap">
-            <img src="cake4.jpg.jpeg" alt="Korean Garlic Cheese Croissant Sandwich">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Croissant</span>
-
-            <h3>Korean Garlic Cheese Croissant Sandwich</h3>
-
-            <p>Cream cheese, garlic, parsley and mozzarella.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM13.50</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Croissant</span>
+                <h3>Pistachio Croissant</h3>
+                <p>Flaky croissant finished with a rich pistachio topping.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM13.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Croissant">
-
-        <div class="image-wrap">
-            <img src="cake5.jpg.jpeg" alt="Kunafa Croissant">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Croissant</span>
-
-            <h3>Kunafa Croissant</h3>
-
-            <p>Kunafa, pistachio, chocolate sauce and pistachio nuts.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM15.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Croissant">
+            <div class="image-wrap">
+                <img src="images/cake3.jpg" alt="Bueno Croissant">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Croissant">
-
-        <div class="image-wrap">
-            <img src="cake6.jpg.jpeg" alt="Banoffe Pie Croissant">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Croissant</span>
-
-            <h3>Banoffe Pie Croissant</h3>
-
-            <p>Caramel drizzle, cream cheese, banana and cocoa powder.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM15.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Croissant</span>
+                <h3>Bueno Croissant</h3>
+                <p>Delicious croissant topped with chocolate Bueno-style drizzle.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM12.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Cake & Desserts">
-
-        <div class="image-wrap">
-            <img src="cake7.jpg.jpeg" alt="Tornado Chocolate Cake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Tornado Chocolate Cake</h3>
-
-            <p>Chocolate cake, cream cheese and chocolate ganache.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM14.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Croissant">
+            <div class="image-wrap">
+                <img src="images/cake4.jpg" alt="Korean Garlic Cheese Croissant Sandwich">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Cake & Desserts">
-
-        <div class="image-wrap">
-            <img src="cake8.jpg.jpeg" alt="Dubai Chocolate Kunafa Cake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Dubai Chocolate Kunafa Cake</h3>
-
-            <p>Chocolate cake, pistachio kunafa, pistachio cream cheese, chocolate and cocoa powder.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM22.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Croissant</span>
+                <h3>Korean Garlic Cheese Croissant Sandwich</h3>
+                <p>Cream cheese, garlic, parsley and mozzarella.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM13.50</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Cake & Desserts">
-
-        <div class="image-wrap">
-            <img src="cake9.jpg.jpeg" alt="Croissant Butter Pudding">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Croissant Butter Pudding</h3>
-
-            <p>Croissant, chocolate chips and custard sauce.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM12.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Croissant">
+            <div class="image-wrap">
+                <img src="images/cake5.jpg" alt="Kunafa Croissant">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Cake & Desserts">
-
-        <div class="image-wrap">
-            <img src="cake10.jpg.jpeg" alt="Tiramisu">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Tiramisu</h3>
-
-            <p>Lady fingers, mascarpone cheese and cocoa powder. (Eggless)</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM17.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Croissant</span>
+                <h3>Kunafa Croissant</h3>
+                <p>Kunafa, pistachio, chocolate sauce and pistachio nuts.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM15.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Cake & Desserts">
-
-        <div class="image-wrap">
-            <img src="cake11.jpg.jpeg" alt="Creme Brulee">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Creme Brulee</h3>
-
-            <p>Creamy custard dessert with a caramelised top.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM6.50</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Croissant">
+            <div class="image-wrap">
+                <img src="images/cake6.jpg" alt="Banoffe Pie Croissant">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Cake & Desserts">
-
-        <div class="image-wrap">
-            <img src="cake12.jpg.jpeg" alt="Mochi Cheesecake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Mochi Cheesecake</h3>
-
-            <p>Choose pistachio, chocolate or berry compote topping. Topping +RM4.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM15.90</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Croissant</span>
+                <h3>Banoffe Pie Croissant</h3>
+                <p>Caramel drizzle, cream cheese, banana and cocoa powder.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM15.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Cake & Desserts">
+        <!-- CAKE AND DESSERTS -->
 
-        <div class="image-wrap">
-            <img src="cake13.jpg.jpeg" alt="Kek Batik Indulgence">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Kek Batik Indulgence</h3>
-
-            <p>Size 5 inches, 16 pieces.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM28.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake7.jpg" alt="Tornado Chocolate Cake">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Cake & Desserts">
-
-        <div class="image-wrap">
-            <img src="cake14.jpg.jpeg" alt="Japanese Creampuff">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Cake & Desserts</span>
-
-            <h3>Japanese Creampuff</h3>
-
-            <p>10 pieces per box.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM23.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Tornado Chocolate Cake</h3>
+                <p>Chocolate cake, cream cheese and chocolate ganache.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM14.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Petite Cheesecake">
-
-        <div class="image-wrap">
-            <img src="cake15.jpg.jpeg" alt="Mango Petite Cheesecake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Petite Cheesecake</span>
-
-            <h3>Mango</h3>
-
-            <p>Delicious mango petite cheesecake.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM8.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake8.jpg" alt="Dubai Chocolate Kunafa Cake">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Petite Cheesecake">
-
-        <div class="image-wrap">
-            <img src="cake16.jpg.jpeg" alt="Strawberry Matcha Cheesecake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Petite Cheesecake</span>
-
-            <h3>Strawberry Matcha</h3>
-
-            <p>Strawberry and matcha petite cheesecake.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM8.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Dubai Chocolate Kunafa Cake</h3>
+                <p>Chocolate cake, pistachio kunafa, pistachio cream cheese, chocolate and cocoa powder.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM22.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Petite Cheesecake">
-
-        <div class="image-wrap">
-            <img src="cake17.jpg.jpeg" alt="Chocolate Oreo Cheesecake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Petite Cheesecake</span>
-
-            <h3>Chocolate Oreo</h3>
-
-            <p>Chocolate Oreo petite cheesecake.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM8.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake9.jpg" alt="Croissant Butter Pudding">
             </div>
-        </div>
-    </article>
-
-    <article class="product-card" data-category="Petite Cheesecake">
-
-        <div class="image-wrap">
-            <img src="cake18.jpg.jpeg" alt="Raspberry Pistachio Cheesecake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Petite Cheesecake</span>
-
-            <h3>Raspberry Pistachio</h3>
-
-            <p>Raspberry and pistachio petite cheesecake.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM8.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Croissant Butter Pudding</h3>
+                <p>Croissant, chocolate chips and custard sauce.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM12.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
             </div>
-        </div>
-    </article>
+        </article>
 
-    <article class="product-card" data-category="Petite Cheesecake">
-
-        <div class="image-wrap">
-            <img src="cake19.jpg.jpeg" alt="Biscoff Cheesecake">
-        </div>
-
-        <div class="card-content">
-
-            <span class="category-label">Petite Cheesecake</span>
-
-            <h3>Biscoff</h3>
-
-            <p>Delicious Biscoff petite cheesecake.</p>
-
-            <div class="card-bottom">
-                <strong class="price">RM8.00</strong>
-                <a href="#contact" class="enquire-link">Enquire &#8599;&#xFE0E;</a>
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake10.jpg" alt="Tiramisu">
             </div>
-        </div>
-    </article>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Tiramisu</h3>
+                <p>Lady fingers, mascarpone cheese and cocoa powder. (Eggless)</p>
+                <div class="card-bottom">
+                    <strong class="price">RM17.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
 
-    <div class="empty-state" id="emptyState">No products found. Try another search.</div>
-</div>
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake11.jpg" alt="Creme Brulee">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Creme Brulee</h3>
+                <p>Creamy custard dessert with a caramelised top.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM6.50</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake12.jpg" alt="Mochi Cheesecake">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Mochi Cheesecake</h3>
+                <p>Choose pistachio, chocolate or berry compote topping. Topping +RM4.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM15.90</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake13.jpg" alt="Kek Batik Indulgence">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Kek Batik Indulgence</h3>
+                <p>Size 5 inches, 16 pieces.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM28.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-category="Cake & Desserts">
+            <div class="image-wrap">
+                <img src="images/cake14.jpg" alt="Japanese Creampuff">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Cake & Desserts</span>
+                <h3>Japanese Creampuff</h3>
+                <p>10 pieces per box.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM23.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- PETITE CHEESECAKE -->
+
+        <article class="product-card" data-category="Petite Cheesecake">
+            <div class="image-wrap">
+                <img src="images/cake15.jpg" alt="Mango Petite Cheesecake">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Petite Cheesecake</span>
+                <h3>Mango</h3>
+                <p>Delicious mango petite cheesecake.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM8.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-category="Petite Cheesecake">
+            <div class="image-wrap">
+                <img src="images/cake16.jpg" alt="Strawberry Matcha Cheesecake">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Petite Cheesecake</span>
+                <h3>Strawberry Matcha</h3>
+                <p>Strawberry and matcha petite cheesecake.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM8.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-category="Petite Cheesecake">
+            <div class="image-wrap">
+                <img src="images/cake17.jpg" alt="Chocolate Oreo Cheesecake">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Petite Cheesecake</span>
+                <h3>Chocolate Oreo</h3>
+                <p>Chocolate Oreo petite cheesecake.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM8.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-category="Petite Cheesecake">
+            <div class="image-wrap">
+                <img src="images/cake18.jpg" alt="Raspberry Pistachio Cheesecake">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Petite Cheesecake</span>
+                <h3>Raspberry Pistachio</h3>
+                <p>Raspberry and pistachio petite cheesecake.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM8.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-category="Petite Cheesecake">
+            <div class="image-wrap">
+                <img src="images/cake19.jpg" alt="Biscoff Cheesecake">
+            </div>
+            <div class="card-content">
+                <span class="category-label">Petite Cheesecake</span>
+                <h3>Biscoff</h3>
+                <p>Delicious Biscoff petite cheesecake.</p>
+                <div class="card-bottom">
+                    <strong class="price">RM8.00</strong>
+                    <a href="#contact" class="enquire-link">Enquire ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <div class="empty-state" id="emptyState">
+            No products found. Try another search.
+        </div>
+
+    </div>
+
 </section>
 
-<!-- CONTACT US -->
+<!-- CONTACT US SECTION -->
 <section id="contact">
-<h1 class="section-title">Contact Us</h1>
 
-<div class="contact-content">
+    <h1 class="section-title">Contact Us</h1>
 
-    <div class="contact-details">
+    <div class="contact-content">
 
-        <div>
-            <i class="fa-solid fa-location-crosshairs"></i>
+        <div class="contact-details">
 
-            <p>No. 2, Taman Sri Aman, 06000 Jitra, Kedah</p>
+            <div>
+                <i class="fa-solid fa-location-crosshairs"></i>
+                <p>No. 2, Taman Sri Aman, 06000 Jitra, Kedah</p>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-envelope"></i>
+                <p>
+                    <a href="mailto:klasikek@gmail.com">
+                        klasikek@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <div>
+                <i class="fa-regular fa-clock"></i>
+                <p>
+                    Wednesday-Sunday: 10:00 am - 7:00 pm
+                    (Monday & Tuesday Closed)
+                </p>
+            </div>
+
+            <div>
+                <i class="fa-brands fa-instagram"></i>
+                <p>
+                    <a href="https://www.instagram.com/klasikek/?hl=en"
+                       target="_blank">
+                       @klasikek
+                    </a>
+                </p>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-globe"></i>
+                <p>www.klasikek.com</p>
+            </div>
+
         </div>
 
-        <div>
-            <i class="fa-solid fa-envelope"></i>
+        <!-- CONTACT FORM -->
+        <div class="contact-form">
 
-            <p><a href="mailto:klasikek@gmail.com">klasikek@gmail.com</a></p>
+            <form id="contactForm">
+
+                <input type="text"
+                       name="fullname"
+                       placeholder="Your Full Name"
+                       required>
+
+                <input type="email"
+                       name="email"
+                       placeholder="Your Email"
+                       required>
+
+                <textarea name="message"
+                          placeholder="Your Message"
+                          required></textarea>
+
+                <button type="submit" class="button">
+                    Send Message
+                </button>
+
+            </form>
+
         </div>
 
-        <div>
-            <i class="fa-regular fa-clock"></i>
-
-            <p>Wednesday-Sunday: 10:00 am - 7:00 pm (Monday &amp; Tuesday Closed)</p>
-        </div>
-
-        <div>
-            <i class="fa-brands fa-instagram"></i>
-
-            <p><a href="https://www.instagram.com/klasikek/?hl=en" target="_blank">@klasikek</a></p>
-        </div>
-
-        <div>
-            <i class="fa-solid fa-globe"></i>
-
-            <p>www.klasikek.com</p>
-        </div>
     </div>
 
-    <div class="contact-form">
-        <form id="contactForm">
-
-            <input type="text" name="fullname" placeholder="Your Full Name" required>
-
-            <input type="email" name="email" placeholder="Your Email" required>
-
-            <textarea name="message" placeholder="Your Message" required></textarea>
-
-            <button type="submit" class="button">Send Message</button>
-        </form>
-    </div>
-</div>
 </section>
 
-<footer>&copy; 2026 Klasikek. All rights reserved.</footer>
+<!-- FOOTER -->
+<footer>
+    © 2026 Klasikek. All rights reserved.
+</footer>
 
 <!-- IMAGE VIEWER -->
 <dialog id="viewer">
@@ -1309,38 +1510,75 @@ footer {
     </form>
 </dialog>
 
+<!-- JAVASCRIPT -->
 <script>
+
+// PRODUCT CATEGORY FILTER AND SEARCH
+
 const filterButtons = document.querySelectorAll('.filter-btn');
 const searchInput = document.getElementById('productSearch');
-const productCards = [...document.querySelectorAll('.product-card')];
+
+const productCards = [
+    ...document.querySelectorAll('.product-card')
+];
+
 const resultsNote = document.getElementById('resultsNote');
 const emptyState = document.getElementById('emptyState');
+
 let selectedCategory = 'All';
 
-// PRODUCT FILTER AND SEARCH
-
 function updateProducts() {
+
     const query = searchInput.value.trim().toLowerCase();
+
     let visible = 0;
+
     productCards.forEach(card => {
-        const categoryMatches = selectedCategory === 'All' || card.dataset.category === selectedCategory;
-        const textMatches = card.textContent.toLowerCase().includes(query);
+
+        const categoryMatches =
+            selectedCategory === 'All' ||
+            card.dataset.category === selectedCategory;
+
+        const textMatches =
+            card.textContent.toLowerCase().includes(query);
+
         const show = categoryMatches && textMatches;
+
         card.style.display = show ? 'flex' : 'none';
-        if (show) visible++;
+
+        if (show) {
+            visible++;
+        }
+
     });
-    resultsNote.textContent = `Showing ${visible} of ${productCards.length} products`;
+
+    resultsNote.textContent =
+        `Showing ${visible} of ${productCards.length} products`;
+
     emptyState.style.display = visible ? 'none' : 'block';
 }
 
+// CATEGORY FILTER
+
 filterButtons.forEach(button => {
+
     button.addEventListener('click', () => {
-        filterButtons.forEach(item => item.classList.remove('active'));
+
+        filterButtons.forEach(item => {
+            item.classList.remove('active');
+        });
+
         button.classList.add('active');
+
         selectedCategory = button.dataset.filter;
+
         updateProducts();
+
     });
+
 });
+
+// SEARCH FUNCTION
 
 searchInput.addEventListener('input', updateProducts);
 
@@ -1350,50 +1588,75 @@ const viewer = document.getElementById('viewer');
 const big = viewer.querySelector('img');
 
 document.querySelectorAll('.gallery button').forEach(button => {
+
     button.addEventListener('click', () => {
+
         const photo = button.querySelector('img');
+
         big.src = photo.src;
         big.alt = photo.alt;
+
         viewer.showModal();
+
     });
+
 });
 
 // OPENING STATUS - MALAYSIA TIME
 
 function updateOpeningStatus() {
+
     const now = new Date(
-        new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' })
+        new Date().toLocaleString('en-US', {
+            timeZone: 'Asia/Kuala_Lumpur'
+        })
     );
+
     const openDay = ![1, 2].includes(now.getDay());
-    const openHour = now.getHours() >= 10 && now.getHours() < 19;
+
+    const openHour =
+        now.getHours() >= 10 && now.getHours() < 19;
 
     document.getElementById('open-status').textContent =
-        openDay && openHour ? 'We are open now' : 'We are closed now';
+        openDay && openHour
+        ? 'We are open now'
+        : 'We are closed now';
 }
 
 updateOpeningStatus();
 
-// CONTACT FORM - OPENS THE CUSTOMER'S EMAIL APP
-document.getElementById('contactForm').addEventListener('submit', function(event) {
-    event.preventDefault();
-    const data = new FormData(this);
-    const subject = encodeURIComponent('Enquiry from ' + data.get('fullname'));
-    const body = encodeURIComponent(data.get('message') + '\n\nReply to: ' + data.get('email'));
-    window.location.href = `mailto:klasikek@gmail.com?subject=${subject}&body=${body}`;
-});
+// CONTACT FORM DEMONSTRATION
+
+document.getElementById('contactForm')
+    .addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        alert('Thank you for contacting Klasikek! Please contact us through our email or Instagram to complete your enquiry.');
+
+        this.reset();
+
+    });
 
 // NAVIGATION ACTIVE LINK
 
 const navLinks = document.querySelectorAll('nav a');
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.forEach(item => item.classList.remove('active'));
-        link.classList.add('active');
-    });
-});
-</script>
-</body>
-</html>
 
-  
-  
+navLinks.forEach(link => {
+
+    link.addEventListener('click', () => {
+
+        navLinks.forEach(item => {
+            item.classList.remove('active');
+        });
+
+        link.classList.add('active');
+
+    });
+
+});
+
+</script>
+
+</body>
+</html> 
